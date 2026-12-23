@@ -3,13 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#690000" />
-    <meta name="description" content="HorariosTec — Planificador de Horarios & Evaluaciones Docentes para el Instituto Tecnológico de Saltillo. Proyecto Open Source." />
+    <meta name="theme-color" content="#1e88e5" />
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem("horariostec-theme") === "dark" ? "dark" : "light";
+        document.documentElement.dataset.palette = ["blue", "classic", "rose", "forest", "ocean", "lilac", "gold", "neutral", "coral", "mono"].includes(localStorage.getItem("horariostec-palette")) ? localStorage.getItem("horariostec-palette") : "blue";
+      } catch {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.palette = "blue";
+      }
+    </script>
+    <meta name="description" content="Encuentra y evalúa docentes del Tecnológico de Saltillo." />
     <link rel="icon" type="image/x-icon" href="./favicon.ico" />
     <link rel="apple-touch-icon" href="./icon.png" />
-    <title>HorariosTec — Planificador de Horarios & Evaluaciones Docentes | Instituto Tecnológico de Saltillo</title>
-    <script type="module" crossorigin src="./assets/index-BSN7304s.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DvNOdLYj.css">
+    <title>HorariosTec</title>
+    <script defer src="./assets/index-Bn3QRBI2.js"></script>
   </head>
   <body>
     <div id="root"></div>
