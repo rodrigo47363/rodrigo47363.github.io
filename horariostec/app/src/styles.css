@@ -276,7 +276,7 @@ html:not([data-theme="dark"])[data-palette="ocean"] {
   --emerald: #267c63;
   --petrol: #2f7896;
   --ink: #172838;
-  --muted: #617587;
+  --muted: #586d80;
   --paper: #fcfdff;
   --cream: #f1f7fc;
   --sand: #e8f1f8;
@@ -359,9 +359,9 @@ html[data-theme="dark"][data-palette="rose"] {
   --line: #334155;
   --line-strong: #475569;
 }
-html[data-theme="dark"][data-palette="rose"] .schedule-illustration-card:not(.schedule-illustration-card-lavender) { color: #121212; }
-html[data-theme="dark"][data-palette="rose"] .schedule-illustration-card:not(.schedule-illustration-card-lavender) i { background: rgba(18, 18, 18, .82); }
-html[data-theme="dark"][data-palette="rose"] .schedule-illustration-card:not(.schedule-illustration-card-lavender) i:last-child { background: rgba(18, 18, 18, .55); }
+html[data-theme="dark"] .schedule-illustration-card:not(.schedule-illustration-card-lavender) { color: #121212; }
+html[data-theme="dark"] .schedule-illustration-card:not(.schedule-illustration-card-lavender) i { background: rgba(18, 18, 18, .82); }
+html[data-theme="dark"] .schedule-illustration-card:not(.schedule-illustration-card-lavender) i:last-child { background: rgba(18, 18, 18, .55); }
 html[data-theme="dark"][data-palette="forest"] {
   --wine-soft: #70d6ae24;
   --wine: #70d6ae;
@@ -406,7 +406,7 @@ html[data-theme="dark"][data-palette="lilac"] {
   --ink: #f4f0ff; --muted: #b0a8c5; --paper: #211c35; --cream: #19152b; --sand: #2a2342; --sand-deep: #3b315b; --line: #3a3153; --line-strong: #5b4b7f;
 }
 html[data-theme="dark"][data-palette="gold"] {
-  --wine-soft: #f2c14e24; --wine: #f2c14e; --wine-deep: #946200; --wine-ink: #f8d77a; --wine-solid: #a57919;
+  --wine-soft: #f2c14e24; --wine: #f2c14e; --wine-deep: #946200; --wine-ink: #f8d77a; --wine-solid: #805b0d;
   --terracotta: #f8d77a; --mustard: #f2c14e; --emerald: #70d6ae; --petrol: #7dd3fc;
   --ink: #f8f4e8; --muted: #bdb49a; --paper: #282318; --cream: #1d1a12; --sand: #342d1e; --sand-deep: #4b402a; --line: #453b28; --line-strong: #66583b;
 }
@@ -416,7 +416,7 @@ html[data-theme="dark"][data-palette="neutral"] {
   --ink: #eef2f6; --muted: #a1adba; --paper: #202831; --cream: #151a20; --sand: #29333e; --sand-deep: #3b4856; --line: #36414d; --line-strong: #536170;
 }
 html[data-theme="dark"][data-palette="coral"] {
-  --wine-soft: #ff927d24; --wine: #ff927d; --wine-deep: #c4513e; --wine-ink: #ffb19f; --wine-solid: #bb4e3b;
+  --wine-soft: #ff927d24; --wine: #ff927d; --wine-deep: #c4513e; --wine-ink: #ffb19f; --wine-solid: #a34231;
   --terracotta: #ffb19f; --mustard: #f2c14e; --emerald: #70d6ae; --petrol: #7dd3fc;
   --ink: #fff2ee; --muted: #c5a9a2; --paper: #2c211e; --cream: #211614; --sand: #392723; --sand-deep: #51362f; --line: #4b332d; --line-strong: #6f4b41;
 }
