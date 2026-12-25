@@ -149,9 +149,9 @@ function readPalette(): PaletteId {
     const saved = localStorage.getItem("horariostec-palette");
     return PALETTE_OPTIONS.some((option) => option.id === saved)
       ? (saved as PaletteId)
-      : "blue";
+      : "rose";
   } catch {
-    return "blue";
+    return "rose";
   }
 }
 

@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f3ef" />
+    <meta name="theme-color" content="#fbf6f3" />
     <script>
       (function () {
         var root = document.documentElement;
         var palettes = ["blue", "classic", "rose", "forest", "ocean", "lilac", "gold", "neutral", "coral", "mono"];
         var theme = "light";
-        var palette = "blue";
+        var palette = "rose";
         try {
           if (localStorage.getItem("horariostec-theme") === "dark") theme = "dark";
           var saved = localStorage.getItem("horariostec-palette");
@@ -28,7 +28,8 @@
     </script>
     <style>
       html:not(.theme-ready) *, html:not(.theme-ready) *::before, html:not(.theme-ready) *::after { transition: none !important; }
-      html, body { margin: 0; background: #f5f3ef; color: #121212; }
+      html, body { margin: 0; background: #fbf6f3; color: #1f1917; }
+      html[data-palette="blue"] body, html[data-palette="blue"] { background: #f5f3ef; color: #121212; }
       html[data-palette="classic"] body, html[data-palette="classic"] { background: #f7f0eb; color: #241d1b; }
       html[data-palette="rose"] body, html[data-palette="rose"] { background: #fbf6f3; color: #1f1917; }
       html[data-palette="forest"] body, html[data-palette="forest"] { background: #f1f6f2; color: #1b2822; }
@@ -52,7 +53,7 @@
     <link rel="icon" type="image/x-icon" href="./favicon.ico" />
     <link rel="apple-touch-icon" href="./icon.png" />
     <title>HorariosTec</title>
-    <script defer src="./assets/index-CoanfSw9.js"></script>
+    <script defer src="./assets/index-sjUWNTq0.js"></script>
   </head>
   <body>
     <div id="root"></div>
