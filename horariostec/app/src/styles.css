@@ -503,7 +503,7 @@ nav a.active::after { display: block; right: 12px; bottom: 4px; left: 12px; heig
   .hero h1 { margin: 5px 0 9px; font-size: clamp(38px, 10.5vw, 50px); line-height: .98; }
   .hero-copy { margin: 0 0 12px; font-size: 14px; line-height: 1.45; }
   .hero-board { order: 2; width: 100%; max-width: 300px; min-height: 275px; margin: 0 auto 28px; place-items: center; }
-  .home-actions { order: 3; gap: 8px; width: 100%; margin: 0 auto 58px; }
+  .home-actions { order: 3; gap: 8px; width: 100%; margin: 0 auto; }
   .choice-card { width: min(calc(100% - 140px), 330px); min-height: 68px; margin: 0 auto; padding: 11px 14px; gap: 11px; color: #fff; background: var(--wine-solid); border-color: var(--wine-solid); box-shadow: 5px 5px 0 var(--line-strong); }
   .choice-card:hover, .choice-card-primary:hover { color: #fff; background: color-mix(in srgb, var(--wine-solid) 85%, #000); border-color: var(--wine-solid); }
   .choice-card small, .choice-card-primary small { color: #fff; }
@@ -515,7 +515,7 @@ nav a.active::after { display: block; right: 12px; bottom: 4px; left: 12px; heig
   .semester-picker-button { width: max-content; min-width: 112px; height: 48px; }
   .semester-menu { left: 74px; right: auto; top: calc(100% + 5px); }
 }
-@media (max-width: 680px) { .home { padding-bottom: 76px; } }
+@media (max-width: 680px) { .home { padding-bottom: 24px; } }
 @media (max-width: 390px) { .hero { padding-top: 20px; padding-bottom: 12px; }.hero-board { max-width: 280px; min-height: 255px; margin-bottom: 24px; }.choice-card { width: min(calc(100% - 70px), 300px); min-height: 62px; padding: 9px 12px; } }
 @media (max-width: 680px) {
   .schedule-illustration.is-visible { animation: none; }
@@ -844,7 +844,11 @@ html[data-theme="dark"] ::-moz-selection { color: var(--ink); background: var(--
 
 /* Keep the top banner and every navigation item reachable on narrow screens. */
 @media (max-width: 760px) {
+  html {
+    scroll-behavior: auto;
+  }
   .site-header {
+    position: relative;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
