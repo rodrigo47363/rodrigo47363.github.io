@@ -3,21 +3,56 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1e88e5" />
+    <meta name="theme-color" content="#f5f3ef" />
     <script>
-      try {
-        document.documentElement.dataset.theme = localStorage.getItem("horariostec-theme") === "dark" ? "dark" : "light";
-        document.documentElement.dataset.palette = ["blue", "classic", "rose", "forest", "ocean", "lilac", "gold", "neutral", "coral", "mono"].includes(localStorage.getItem("horariostec-palette")) ? localStorage.getItem("horariostec-palette") : "blue";
-      } catch {
-        document.documentElement.dataset.theme = "light";
-        document.documentElement.dataset.palette = "blue";
-      }
+      (function () {
+        var root = document.documentElement;
+        var palettes = ["blue", "classic", "rose", "forest", "ocean", "lilac", "gold", "neutral", "coral", "mono"];
+        var theme = "light";
+        var palette = "blue";
+        try {
+          if (localStorage.getItem("horariostec-theme") === "dark") theme = "dark";
+          var saved = localStorage.getItem("horariostec-palette");
+          if (saved && palettes.indexOf(saved) !== -1) palette = saved;
+        } catch (e) {}
+        root.dataset.theme = theme;
+        root.dataset.palette = palette;
+        var bg = {
+          light: { blue: "#f5f3ef", classic: "#f7f0eb", rose: "#fbf6f3", forest: "#f1f6f2", ocean: "#f1f7fc", lilac: "#f6f3fb", gold: "#fff9e8", neutral: "#f3f5f7", coral: "#fff4ef", mono: "#f7f7f7" },
+          dark: { blue: "#171514", classic: "#171514", rose: "#0f172a", forest: "#101a17", ocean: "#0b132b", lilac: "#19152b", gold: "#1d1a12", neutral: "#151a20", coral: "#211614", mono: "#090909" }
+        };
+        var color = bg[theme][palette];
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta && color) meta.setAttribute("content", color);
+      })();
     </script>
+    <style>
+      html:not(.theme-ready) *, html:not(.theme-ready) *::before, html:not(.theme-ready) *::after { transition: none !important; }
+      html, body { margin: 0; background: #f5f3ef; color: #121212; }
+      html[data-palette="classic"] body, html[data-palette="classic"] { background: #f7f0eb; color: #241d1b; }
+      html[data-palette="rose"] body, html[data-palette="rose"] { background: #fbf6f3; color: #1f1917; }
+      html[data-palette="forest"] body, html[data-palette="forest"] { background: #f1f6f2; color: #1b2822; }
+      html[data-palette="ocean"] body, html[data-palette="ocean"] { background: #f1f7fc; color: #172838; }
+      html[data-palette="lilac"] body, html[data-palette="lilac"] { background: #f6f3fb; color: #272238; }
+      html[data-palette="gold"] body, html[data-palette="gold"] { background: #fff9e8; color: #302817; }
+      html[data-palette="neutral"] body, html[data-palette="neutral"] { background: #f3f5f7; color: #202833; }
+      html[data-palette="coral"] body, html[data-palette="coral"] { background: #fff4ef; color: #30221e; }
+      html[data-palette="mono"] body, html[data-palette="mono"] { background: #f7f7f7; color: #171717; }
+      html[data-theme="dark"], html[data-theme="dark"] body { background: #171514; color: #f3eae6; }
+      html[data-theme="dark"][data-palette="rose"], html[data-theme="dark"][data-palette="rose"] body { background: #0f172a; color: #f8fafc; }
+      html[data-theme="dark"][data-palette="forest"], html[data-theme="dark"][data-palette="forest"] body { background: #101a17; color: #edf7f1; }
+      html[data-theme="dark"][data-palette="ocean"], html[data-theme="dark"][data-palette="ocean"] body { background: #0b132b; color: #eff6ff; }
+      html[data-theme="dark"][data-palette="lilac"], html[data-theme="dark"][data-palette="lilac"] body { background: #19152b; color: #f4f0ff; }
+      html[data-theme="dark"][data-palette="gold"], html[data-theme="dark"][data-palette="gold"] body { background: #1d1a12; color: #f8f4e8; }
+      html[data-theme="dark"][data-palette="neutral"], html[data-theme="dark"][data-palette="neutral"] body { background: #151a20; color: #eef2f6; }
+      html[data-theme="dark"][data-palette="coral"], html[data-theme="dark"][data-palette="coral"] body { background: #211614; color: #fff2ee; }
+      html[data-theme="dark"][data-palette="mono"], html[data-theme="dark"][data-palette="mono"] body { background: #090909; color: #f5f5f5; }
+    </style>
     <meta name="description" content="Encuentra y evalúa docentes del Tecnológico de Saltillo." />
     <link rel="icon" type="image/x-icon" href="./favicon.ico" />
     <link rel="apple-touch-icon" href="./icon.png" />
     <title>HorariosTec</title>
-    <script defer src="./assets/index-DxUmBJRm.js"></script>
+    <script defer src="./assets/index-Dy4qEZ9O.js"></script>
   </head>
   <body>
     <div id="root"></div>

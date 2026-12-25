@@ -274,12 +274,17 @@ function Layout({ children }: { children: ReactNode }) {
   const [palette, setPalette] = useState<PaletteId>(readPalette);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    const option = PALETTE_OPTIONS.find((item) => item.id === palette);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (option && meta) {
+      meta.setAttribute("content", theme === "dark" ? option.dark[2] : option.light[2]);
+    }
     try {
       localStorage.setItem("horariostec-theme", theme);
     } catch {
       // The theme remains usable when storage is disabled.
     }
-  }, [theme]);
+  }, [theme, palette]);
   useEffect(() => {
     document.documentElement.dataset.palette = palette;
     try {
@@ -1577,8 +1582,12 @@ function CommentVotes({
           ? result.vote
           : null;
       setSelected(active);
-      if (active) window.localStorage.setItem(preferenceKey, active);
-      else window.localStorage.removeItem(preferenceKey);
+      try {
+        if (active) window.localStorage.setItem(preferenceKey, active);
+        else window.localStorage.removeItem(preferenceKey);
+      } catch {
+        /* Vote preference persistence is optional when storage is restricted. */
+      }
     },
   });
   const vote = (choice: VoteChoice) => {

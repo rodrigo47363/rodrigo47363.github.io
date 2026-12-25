@@ -24,3 +24,9 @@ createRoot(document.getElementById("root")!).render(
         </QueryClientProvider>
     </StrictMode>,
 );
+
+requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+        document.documentElement.classList.add("theme-ready");
+    });
+});

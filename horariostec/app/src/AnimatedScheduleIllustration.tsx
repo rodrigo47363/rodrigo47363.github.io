@@ -38,9 +38,13 @@ const CARDS: ScheduleCard[] = [
 
 export default function AnimatedScheduleIllustration() {
   const illustrationRef = useRef<HTMLDivElement>(null);
-  const [hasEntered, setHasEntered] = useState(false);
+  const [hasEntered, setHasEntered] = useState(() => {
+    if (typeof window === "undefined") return true;
+    return !("IntersectionObserver" in window) || window.matchMedia?.("(max-width: 680px)").matches;
+  });
 
   useEffect(() => {
+    if (hasEntered) return;
     const illustration = illustrationRef.current;
     if (!illustration) return;
 
@@ -60,7 +64,7 @@ export default function AnimatedScheduleIllustration() {
 
     observer.observe(illustration);
     return () => observer.disconnect();
-  }, []);
+  }, [hasEntered]);
 
   return (
     <div

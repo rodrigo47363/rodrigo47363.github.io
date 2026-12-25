@@ -57,6 +57,13 @@
 }
 
 * { box-sizing: border-box; }
+html:not(.theme-ready) *, html:not(.theme-ready) *::before, html:not(.theme-ready) *::after { transition: none !important; }
+html.theme-ready body,
+html.theme-ready .site-header,
+html.theme-ready .career-card,
+html.theme-ready .teacher-card,
+html.theme-ready .palette-card,
+html.theme-ready .review-card { transition: color .18s ease, background-color .18s ease, border-color .18s ease; }
 html { min-width: 320px; min-height: 100%; scroll-behavior: smooth; overscroll-behavior-y: none; }
 body { min-width: 320px; min-height: 100%; margin: 0; background: var(--cream); overscroll-behavior-y: none; }
 #root { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; overflow-x: clip; }
@@ -518,10 +525,12 @@ nav a.active::after { display: block; right: 12px; bottom: 4px; left: 12px; heig
 @media (max-width: 680px) { .home { padding-bottom: 24px; } }
 @media (max-width: 390px) { .hero { padding-top: 20px; padding-bottom: 12px; }.hero-board { max-width: 280px; min-height: 255px; margin-bottom: 24px; }.choice-card { width: min(calc(100% - 70px), 300px); min-height: 62px; padding: 9px 12px; } }
 @media (max-width: 680px) {
-  .schedule-illustration.is-visible { animation: none; }
+  .schedule-illustration,
+  .schedule-illustration.is-visible { opacity: 1; transform: rotate(1deg) translateY(0); transition: none; animation: none; }
+  .schedule-illustration-card,
+  .schedule-illustration.is-visible .schedule-illustration-card { opacity: 1; transform: none; transition: none; animation: none; }
   .schedule-illustration-card-floating { animation: none; }
-  .schedule-illustration { width: min(100%, 430px); transform: rotate(1deg) translateY(15px); }
-  .schedule-illustration.is-visible { transform: rotate(1deg) translateY(0); }
+  .schedule-illustration { width: min(100%, 430px); }
   .schedule-illustration-card { margin-inline: 3px; padding: 6px; }
   .schedule-illustration-card { place-items: center; gap: 0; }
   .schedule-illustration-card i { display: none; }
