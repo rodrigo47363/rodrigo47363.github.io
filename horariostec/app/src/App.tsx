@@ -266,9 +266,9 @@ function Layout({ children }: { children: ReactNode }) {
   const isSchedule = location.pathname.startsWith("/horario");
   const [theme, setTheme] = useState<"light" | "dark">(() => {
     try {
-      return localStorage.getItem("horariostec-theme") === "dark" ? "dark" : "light";
+      return localStorage.getItem("horariostec-theme") === "light" ? "light" : "dark";
     } catch {
-      return "light";
+      return "dark";
     }
   });
   const [palette, setPalette] = useState<PaletteId>(readPalette);
