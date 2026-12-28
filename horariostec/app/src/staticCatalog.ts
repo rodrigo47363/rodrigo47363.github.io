@@ -1,47 +1,14 @@
 import type { Career, CatalogOffering, Subject } from "./api";
+import { STUDY_PLANS, type StudyPlan } from "./studyPlans";
 
-// Local demo reference catalog recovered from HorariosTec's historical static
-// fallback build. It is intentionally offline-only (no API credentials or
-// network required) and must NOT be presented as the verified offering of the
-// current term. Groups, teachers and meeting times are illustrative.
-export const STATIC_CATALOG_TERM = "Catálogo local de referencia (demo)";
+// Local demo reference catalog built from the official TecNM Saltillo
+// Oferta Educativa study plans (data/oferta-educativa/). It is intentionally
+// offline-only (no API credentials or network required) and must NOT be
+// presented as the verified offering of the current term. Groups, teachers
+// and meeting times are illustrative.
+export const STATIC_CATALOG_TERM = "Catálogo local de referencia (Oferta Educativa ITS)";
 export const STATIC_CATALOG_NOTICE =
-  "Este generador usa un catálogo local de referencia para probar la herramienta sin API: grupos, docentes y horarios son datos de demostración, no la oferta oficial verificada del periodo actual. Confirma siempre tu inscripción en HazTuHorario.";
-
-const careers: Career[] = [
-  { id: 1, slug: "sistemas", name: "Ingeniería en Sistemas Computacionales", subject_count: 22, teacher_count: 6 },
-  { id: 2, slug: "industrial", name: "Ingeniería Industrial", subject_count: 22, teacher_count: 6 },
-  { id: 3, slug: "mecanica", name: "Ingeniería Mecánica", subject_count: 22, teacher_count: 6 },
-  { id: 4, slug: "electrica", name: "Ingeniería Eléctrica", subject_count: 22, teacher_count: 6 },
-  { id: 5, slug: "electronica", name: "Ingeniería Electrónica", subject_count: 22, teacher_count: 6 },
-  { id: 6, slug: "gestion", name: "Ingeniería en Gestión Empresarial", subject_count: 22, teacher_count: 6 },
-  { id: 7, slug: "materiales", name: "Ingeniería en Materiales", subject_count: 22, teacher_count: 6 },
-];
-
-const subjects: Subject[] = [
-  { id: 101, name: "Cálculo Diferencial", semester: 1, course_code: "ACF-0901", credits: 5 },
-  { id: 102, name: "Fundamentos de Programación", semester: 1, course_code: "SCD-1008", credits: 5 },
-  { id: 103, name: "Taller de Ética", semester: 1, course_code: "ACA-0907", credits: 4 },
-  { id: 104, name: "Cálculo Integral", semester: 2, course_code: "ACF-0902", credits: 5 },
-  { id: 105, name: "Programación Orientada a Objetos", semester: 2, course_code: "SCD-1020", credits: 5 },
-  { id: 106, name: "Álgebra Lineal", semester: 2, course_code: "ACF-0903", credits: 5 },
-  { id: 107, name: "Estructura de Datos", semester: 3, course_code: "SCD-1005", credits: 5 },
-  { id: 108, name: "Cálculo Vectorial", semester: 3, course_code: "ACF-0904", credits: 5 },
-  { id: 109, name: "Física General", semester: 3, course_code: "SCF-1006", credits: 5 },
-  { id: 110, name: "Métodos Numéricos", semester: 4, course_code: "SCC-1017", credits: 4 },
-  { id: 111, name: "Fundamentos de Bases de Datos", semester: 4, course_code: "SCF-1009", credits: 5 },
-  { id: 112, name: "Tópicos Avanzados de Programación", semester: 4, course_code: "SCD-1027", credits: 5 },
-  { id: 113, name: "Taller de Bases de Datos", semester: 5, course_code: "SCA-1025", credits: 4 },
-  { id: 114, name: "Redes de Computadoras", semester: 5, course_code: "SCD-1021", credits: 5 },
-  { id: 115, name: "Sistemas Operativos", semester: 5, course_code: "AEC-1061", credits: 5 },
-  { id: 116, name: "Ingeniería de Software", semester: 6, course_code: "SCD-1011", credits: 5 },
-  { id: 117, name: "Conmutación y Enrutamiento", semester: 6, course_code: "SCD-1004", credits: 5 },
-  { id: 118, name: "Lenguajes de Interfaz", semester: 6, course_code: "SCC-1014", credits: 4 },
-  { id: 119, name: "Programación Web", semester: 7, course_code: "AEB-1055", credits: 5 },
-  { id: 120, name: "Inteligencia Artificial", semester: 7, course_code: "SCC-1012", credits: 4 },
-  { id: 121, name: "Administración de Redes", semester: 7, course_code: "SCA-1002", credits: 4 },
-  { id: 122, name: "Gestión de Proyectos de Software", semester: 8, course_code: "SCG-1009", credits: 6 },
-];
+  "Los planes de estudio, materias y créditos provienen de la Oferta Educativa oficial del ITS (planes vigentes y anteriores). Grupos, docentes y horarios son datos de demostración para armar combinaciones sin API; confirma siempre tu inscripción en HazTuHorario.";
 
 const teachers = [
   { id: 1, display_name: "García López Juan Carlos", legacy_general_score: 9.2, absolute_global_rating: 95 },
@@ -52,27 +19,48 @@ const teachers = [
   { id: 6, display_name: "Hernández Ortiz Sofia", legacy_general_score: 8.9, absolute_global_rating: 91 },
 ];
 
+export function getStaticStudyPlans(): StudyPlan[] {
+  return STUDY_PLANS;
+}
+
+export function findStudyPlan(planIdOrCareer?: string): StudyPlan {
+  if (planIdOrCareer) {
+    const byId = STUDY_PLANS.find((plan) => plan.id === planIdOrCareer);
+    if (byId) return byId;
+    const bySlug = STUDY_PLANS.find((plan) => plan.careerSlug === planIdOrCareer);
+    if (bySlug) return bySlug;
+  }
+  return STUDY_PLANS[0];
+}
+
 export function getStaticCareers(): Career[] {
-  return careers;
+  return STUDY_PLANS.map((plan, index) => ({
+    id: index + 1,
+    slug: plan.id,
+    name: `${plan.careerName} — ${plan.moduleCode}`,
+    subject_count: plan.subjects.length,
+    teacher_count: teachers.length,
+  }));
 }
 
-export function getStaticSubjects(_career?: string): Subject[] {
-  return subjects;
+export function getStaticSubjects(planIdOrCareer?: string): Subject[] {
+  return findStudyPlan(planIdOrCareer).subjects;
 }
 
-// Each subject gets a unique two-hour weekday slot; the two groups share that
-// slot with different teachers and rooms. This guarantees conflict-free
-// combinations for any selection of subjects without fake overlapping times.
-export function getStaticCatalog(career: string): {
+// Each subject gets a two-hour weekday/Saturday slot within 07:00-21:00; the
+// two groups share that slot with different teachers and rooms.
+export function getStaticCatalog(planIdOrCareer: string): {
   career: string;
   term: string;
   offerings: CatalogOffering[];
 } {
+  const plan = findStudyPlan(planIdOrCareer);
   const offerings: CatalogOffering[] = [];
   let sectionId = 1000;
-  subjects.forEach((subject, index) => {
-    const dayOfWeek = index % 5;
-    const startHour = 7 + Math.floor(index / 5) * 2;
+  plan.subjects.forEach((subject, index) => {
+    const dayOfWeek = index % 6;
+    const slotIndex = Math.floor(index / 6) % 7;
+    const startHour = 7 + slotIndex * 2;
     const start = `${String(startHour).padStart(2, "0")}:00`;
     const end = `${String(startHour + 2).padStart(2, "0")}:00`;
     const meeting = { day_of_week: dayOfWeek, start_time: start, end_time: end };
@@ -98,5 +86,5 @@ export function getStaticCatalog(career: string): {
       });
     }
   });
-  return { career, term: STATIC_CATALOG_TERM, offerings };
+  return { career: plan.id, term: STATIC_CATALOG_TERM, offerings };
 }

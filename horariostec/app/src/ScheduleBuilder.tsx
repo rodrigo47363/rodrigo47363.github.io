@@ -13,20 +13,20 @@ import {
   Download,
   Factory,
   GripVertical,
-  LockKeyhole,
   Plus,
   Trash2,
   Zap,
   type LucideIcon,
 } from "lucide-react";
-import type { Career, CatalogOffering, Subject } from "./api";
+import type { CatalogOffering, Subject } from "./api";
 import {
-  getStaticCareers,
   getStaticCatalog,
+  getStaticStudyPlans,
   getStaticSubjects,
   STATIC_CATALOG_NOTICE,
   STATIC_CATALOG_TERM,
 } from "./staticCatalog";
+import type { StudyPlan } from "./studyPlans";
 import { Link } from "react-router-dom";
 
 const DAY_NAMES = [
@@ -261,7 +261,7 @@ function ManualSchedule({
   );
 }
 
-function CareerIcon({ career }: { career: Career }) {
+function CareerIcon({ slug }: { slug: string }) {
   const icons: Record<string, LucideIcon> = {
     sistemas: Code2,
     mecatronica: Bot,
@@ -271,8 +271,9 @@ function CareerIcon({ career }: { career: Career }) {
     electronica: Cpu,
     gestion: BriefcaseBusiness,
     materiales: Boxes,
+    posgrado: Boxes,
   };
-  const Icon = icons[career.slug] ?? Boxes;
+  const Icon = icons[slug] ?? Boxes;
   return (
     <>
       <span className="career-pattern" aria-hidden="true">
@@ -285,24 +286,69 @@ function CareerIcon({ career }: { career: Career }) {
   );
 }
 
+type PlanFilter = "all" | "escolarizado" | "distancia" | "posgrado";
+
 function CareerSelection({
-  careers,
+  plans,
   onSelect,
   onManual,
 }: {
-  careers: Career[];
-  onSelect: (career: Career) => void;
+  plans: StudyPlan[];
+  onSelect: (plan: StudyPlan) => void;
   onManual: () => void;
 }) {
+  const [filter, setFilter] = useState<PlanFilter>("all");
+
+  const filteredPlans = useMemo(() => {
+    if (filter === "escolarizado") {
+      return plans.filter((p) => p.degree === "Pregrado" && p.modality === "Escolarizado");
+    }
+    if (filter === "distancia") {
+      return plans.filter((p) => p.degree === "Pregrado" && p.modality === "A Distancia");
+    }
+    if (filter === "posgrado") {
+      return plans.filter((p) => p.degree === "Posgrado");
+    }
+    return plans;
+  }, [plans, filter]);
+
+  const groupedCareers = useMemo(() => {
+    const groups = new Map<string, { key: string; careerName: string; careerSlug: string; degree: StudyPlan["degree"]; modality: StudyPlan["modality"]; plans: StudyPlan[] }>();
+    for (const plan of filteredPlans) {
+      const key = `${plan.degree}:${plan.modality}:${plan.careerName}`;
+      let group = groups.get(key);
+      if (!group) {
+        group = {
+          key,
+          careerName: plan.careerName,
+          careerSlug: plan.careerSlug,
+          degree: plan.degree,
+          modality: plan.modality,
+          plans: [],
+        };
+        groups.set(key, group);
+      }
+      group.plans.push(plan);
+    }
+    return Array.from(groups.values());
+  }, [filteredPlans]);
+
+  const counts = useMemo(() => ({
+    all: plans.length,
+    escolarizado: plans.filter((p) => p.degree === "Pregrado" && p.modality === "Escolarizado").length,
+    distancia: plans.filter((p) => p.degree === "Pregrado" && p.modality === "A Distancia").length,
+    posgrado: plans.filter((p) => p.degree === "Posgrado").length,
+  }), [plans]);
+
   return (
     <div className="container page schedule-page">
       <div className="page-heading">
         <div>
-          <div className="eyebrow">ARMAR HORARIO</div>
-          <h1>Elige tu carrera</h1>
+          <div className="eyebrow">ARMAR HORARIO · OFERTA EDUCATIVA</div>
+          <h1>Elige tu carrera y plan de estudios</h1>
           <p>
-            Explora combinaciones de materias con el catálogo local de
-            referencia, sin necesidad de API.
+            Incluye planes vigentes, nuevos y anteriores (retículas de especialidad,
+            modalidad a distancia y posgrados) para estudiantes actuales y ex-alumnos.
           </p>
         </div>
         <span className="heading-rule" />
@@ -315,34 +361,80 @@ function CareerSelection({
           <button type="button" className="back-link" onClick={onManual}>Capturar mi horario confirmado</button>
         </div>
       </div>
-      <div className="career-grid">
-        {careers.map((career) => (
+
+      <div className="plan-filter-tabs" role="tablist" aria-label="Filtrar por modalidad o nivel">
+        {(
+          [
+            ["all", `Todos (${counts.all})`],
+            ["escolarizado", `Escolarizado (${counts.escolarizado})`],
+            ["distancia", `A Distancia (${counts.distancia})`],
+            ["posgrado", `Posgrados (${counts.posgrado})`],
+          ] as const
+        ).map(([id, label]) => (
           <button
+            key={id}
             type="button"
-            disabled={!career.teacher_count}
-            className={`career-card career-${career.slug} schedule-career-card${career.teacher_count ? "" : " career-card-locked"}`}
-            key={career.slug}
-            onClick={() => career.teacher_count && onSelect(career)}
+            role="tab"
+            aria-selected={filter === id}
+            className={`plan-filter-tab${filter === id ? " active" : ""}`}
+            onClick={() => setFilter(id)}
           >
-            <CareerIcon career={career} />
-            <span className="career-card-content">
-              <strong>{career.name}</strong>
-              <small>
-                {career.teacher_count
-                  ? `${career.teacher_count} docentes · ${career.subject_count} materias`
-                  : "Aún sin datos importados"}
-              </small>
-            </span>
-            {career.teacher_count ? (
-              <b className="schedule-card-arrow">→</b>
-            ) : (
-              <LockKeyhole
-                className="career-lock"
-                size={20}
-                aria-hidden="true"
-              />
-            )}
+            {label}
           </button>
+        ))}
+      </div>
+
+      <div className="career-grid plan-career-grid">
+        {groupedCareers.map((group) => (
+          <div
+            className={`career-card career-${group.careerSlug} schedule-career-card plan-group-card`}
+            key={group.key}
+          >
+            <CareerIcon slug={group.careerSlug} />
+            <div className="career-card-content plan-group-content">
+              <div className="plan-group-header">
+                <span className="plan-modality-tag">
+                  {group.degree === "Posgrado" ? "Posgrado" : group.modality}
+                </span>
+                <strong>{group.careerName}</strong>
+                <small>
+                  {group.plans.length === 1
+                    ? "1 plan de estudios disponible"
+                    : `${group.plans.length} planes / retículas disponibles`}
+                </small>
+              </div>
+              <div className="plan-option-list">
+                {group.plans.map((plan) => (
+                  <button
+                    type="button"
+                    key={plan.id}
+                    className="plan-option-btn"
+                    onClick={() => onSelect(plan)}
+                  >
+                    <span className="plan-option-main">
+                      <span className="plan-option-title">
+                        <b>{plan.moduleCode}</b>
+                        <span
+                          className={`plan-badge${
+                            plan.statusLabel.includes("NUEVA")
+                              ? " plan-badge-new"
+                              : plan.isLegacy
+                                ? " plan-badge-legacy"
+                                : ""
+                          }`}
+                        >
+                          {plan.statusLabel}
+                        </span>
+                      </span>
+                      <span className="plan-option-specialty">{plan.specialty}</span>
+                      <span className="plan-option-meta">{plan.subjects.length} materias</span>
+                    </span>
+                    <span className="plan-option-arrow" aria-hidden="true">→</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
         ))}
       </div>
     </div>
@@ -351,12 +443,16 @@ function CareerSelection({
 
 function StepHeader({
   step,
-  career,
+  plan,
+  siblingPlans,
+  onSelectPlan,
   onBack,
   onStep,
 }: {
   step: Step;
-  career: Career;
+  plan: StudyPlan;
+  siblingPlans: StudyPlan[];
+  onSelectPlan: (plan: StudyPlan) => void;
   onBack: () => void;
   onStep: (step: Step) => void;
 }) {
@@ -375,9 +471,30 @@ function StepHeader({
           className="back-link schedule-back"
           onClick={onBack}
         >
-          ← Cambiar carrera
+          ← Cambiar carrera / plan
         </button>
-        <span>{career.name}</span>
+        <div className="plan-header-info">
+          <span>
+            {plan.careerName} · <strong>{plan.moduleCode}</strong> ({plan.modality})
+          </span>
+          {siblingPlans.length > 1 && (
+            <select
+              aria-label="Cambiar versión de plan de estudios"
+              className="plan-header-select"
+              value={plan.id}
+              onChange={(e) => {
+                const next = siblingPlans.find((p) => p.id === e.target.value);
+                if (next) onSelectPlan(next);
+              }}
+            >
+              {siblingPlans.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.moduleCode} — {p.specialty} ({p.statusLabel})
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
       </div>
       <div className="schedule-steps" aria-label="Progreso">
         <div className="schedule-step-count">0{step} / 05</div>
@@ -1754,7 +1871,7 @@ function Results({
 }
 
 export default function ScheduleBuilder() {
-  const [career, setCareer] = useState<Career | null>(null);
+  const [selectedPlan, setSelectedPlan] = useState<StudyPlan | null>(null);
   const [step, setStep] = useState<Step>(1);
   const [selected, setSelected] = useState<number[]>([]);
   const [target, setTarget] = useState(7);
@@ -1773,25 +1890,37 @@ export default function ScheduleBuilder() {
   const [candidates, setCandidates] = useState<Candidate[]>([]);
 
   const [manualMode, setManualMode] = useState(false);
-  const careers = useMemo(() => getStaticCareers(), []);
+  const plans = useMemo(() => getStaticStudyPlans(), []);
+  const siblingPlans = useMemo(
+    () =>
+      selectedPlan
+        ? plans.filter(
+            (p) =>
+              p.careerSlug === selectedPlan.careerSlug &&
+              p.degree === selectedPlan.degree,
+          )
+        : [],
+    [plans, selectedPlan],
+  );
   const subjects = useMemo(
-    () => (career ? getStaticSubjects(career.slug) : []),
-    [career],
+    () => (selectedPlan ? getStaticSubjects(selectedPlan.id) : []),
+    [selectedPlan],
   );
   const catalog = useMemo(
-    () => (career ? getStaticCatalog(career.slug) : null),
-    [career],
+    () => (selectedPlan ? getStaticCatalog(selectedPlan.id) : null),
+    [selectedPlan],
   );
   const offerings = catalog?.offerings ?? [];
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [step]);
-  const chooseCareer = (next: Career) => {
-    setCareer(next);
+  const choosePlan = (next: StudyPlan) => {
+    setSelectedPlan(next);
     setSelected([]);
-    setTarget(7);
+    setTarget(Math.min(7, next.subjects.length));
     setExcludedOfferings({});
+    setCandidates([]);
     setStep(2);
   };
   const startPriorities = () => {
@@ -1862,7 +1991,7 @@ export default function ScheduleBuilder() {
       );
   };
   const reset = () => {
-    setCareer(null);
+    setSelectedPlan(null);
     setStep(1);
     setSelected([]);
     setExcludedOfferings({});
@@ -1870,11 +1999,11 @@ export default function ScheduleBuilder() {
   };
   if (manualMode)
     return <ManualSchedule onBack={() => setManualMode(false)} />;
-  if (!career)
+  if (!selectedPlan)
     return (
       <CareerSelection
-        careers={careers}
-        onSelect={chooseCareer}
+        plans={plans}
+        onSelect={choosePlan}
         onManual={() => setManualMode(true)}
       />
     );
@@ -1887,7 +2016,9 @@ export default function ScheduleBuilder() {
       <div className="container schedule-shell">
         <StepHeader
           step={step}
-          career={career}
+          plan={selectedPlan}
+          siblingPlans={siblingPlans}
+          onSelectPlan={choosePlan}
           onBack={reset}
           onStep={(next) => (next === 1 ? reset() : setStep(next))}
         />
