@@ -54,6 +54,7 @@ import {
 } from "./api";
 import ScheduleBuilder from "./ScheduleBuilder";
 import { loadPublicReviewSnapshot, type PublicReviewSnapshot } from "./publicReviews";
+import { STUDY_PLANS, type StudyPlan } from "./studyPlans";
 import AnimatedScheduleIllustration from "./AnimatedScheduleIllustration";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
@@ -225,6 +226,7 @@ function reviewCareers(snapshot: PublicReviewSnapshot): Career[] {
     const teacher_count = snapshot.teachers.filter((teacher) =>
       teacher.departments.includes(name),
     ).length;
+    const primaryPlan = STUDY_PLANS.find((plan) => plan.careerSlug === slug);
     const careerName =
       slug === "sistemas"
         ? "Ingeniería en Sistemas Computacionales"
@@ -239,7 +241,7 @@ function reviewCareers(snapshot: PublicReviewSnapshot): Career[] {
         slug,
         name: careerName,
         teacher_count,
-        subject_count: 0,
+        subject_count: primaryPlan?.subjects.length ?? 0,
       },
     ];
   });
@@ -694,6 +696,16 @@ function TeacherCard({ teacher }: { teacher: Teacher }) {
   );
 }
 
+type TeacherSortOption =
+  | "name-asc"
+  | "name-desc"
+  | "rating-desc"
+  | "rating-asc"
+  | "reviews-desc"
+  | "subjects-desc";
+
+type RatingFilterOption = "all" | "green" | "yellow" | "red" | "with-reviews";
+
 function CareerDirectory() {
   const { career = "" } = useParams();
   const subjectsQuery = useQuery({
@@ -708,8 +720,20 @@ function CareerDirectory() {
     queryKey: ["public-review-snapshot"],
     queryFn: loadPublicReviewSnapshot,
   });
+  const careerPlans = useMemo(
+    () => STUDY_PLANS.filter((plan) => plan.careerSlug === career),
+    [career],
+  );
+  const [selectedPlanId, setSelectedPlanId] = useState<string>(
+    () =>
+      STUDY_PLANS.find((plan) => plan.careerSlug === career)?.id ??
+      STUDY_PLANS[0]?.id ??
+      "",
+  );
   const [subjectSearch, setSubjectSearch] = useState("");
   const [teacherSearch, setTeacherSearch] = useState("");
+  const [sortBy, setSortBy] = useState<TeacherSortOption>("name-asc");
+  const [ratingFilter, setRatingFilter] = useState<RatingFilterOption>("all");
   const [semesterSelection, setSemesterSelection] = useState<SemesterSelection>(
     () => readSemesterSelection(career),
   );
@@ -717,15 +741,49 @@ function CareerDirectory() {
     setSemesterSelection(readSemesterSelection(career));
     setSubjectSearch("");
     setTeacherSearch("");
+    setSortBy("name-asc");
+    setRatingFilter("all");
+    setSelectedPlanId(
+      STUDY_PLANS.find((plan) => plan.careerSlug === career)?.id ??
+        STUDY_PLANS[0]?.id ??
+        "",
+    );
   }, [career]);
+
+  const activePlan: StudyPlan | undefined = useMemo(
+    () =>
+      STUDY_PLANS.find((plan) => plan.id === selectedPlanId) ??
+      careerPlans[0] ??
+      STUDY_PLANS[0],
+    [selectedPlanId, careerPlans],
+  );
+  const otherPlans = useMemo(
+    () => STUDY_PLANS.filter((plan) => plan.careerSlug !== career),
+    [career],
+  );
+
   const teachers = teachersQuery.data?.teachers ?? [];
-  const subjects = subjectsQuery.data?.subjects ?? [];
+  const apiSubjects = subjectsQuery.data?.subjects ?? [];
+  const planSubjects = activePlan?.subjects ?? [];
   const error = subjectsQuery.error ?? teachersQuery.error;
   const isPending = subjectsQuery.isPending || teachersQuery.isPending;
+
+  const filteredPlanSubjects = useMemo(() => {
+    const subjectTerm = searchKey(subjectSearch);
+    return planSubjects
+      .filter((subject) => semesterMatches(semesterSelection, subject.semester))
+      .filter(
+        (subject) =>
+          !subjectTerm ||
+          searchKey(subject.name).includes(subjectTerm) ||
+          searchKey(subject.course_code ?? "").includes(subjectTerm),
+      );
+  }, [planSubjects, subjectSearch, semesterSelection]);
+
   const groups = useMemo(() => {
     const subjectTerm = searchKey(subjectSearch);
     const teacherTerm = searchKey(teacherSearch);
-    return subjects
+    const baseGroups = apiSubjects
       .filter((subject) => semesterMatches(semesterSelection, subject.semester))
       .filter(
         (subject) =>
@@ -740,11 +798,65 @@ function CareerDirectory() {
         ),
       }))
       .filter((group) => group.teachers.length);
-  }, [subjects, teachers, subjectSearch, teacherSearch, semesterSelection]);
-  const publicProfiles = (reviewQuery.data?.teachers ?? [])
-    .filter((teacher) => teacher.departments.includes(careerName(career)))
-    .filter((teacher) => searchKey(teacher.name).includes(searchKey(teacherSearch)))
-    .sort((a, b) => a.name.localeCompare(b.name, "es"));
+
+    if (sortBy === "subjects-desc") {
+      return [...baseGroups].sort(
+        (a, b) =>
+          b.teachers.length - a.teachers.length ||
+          a.subject.semester - b.subject.semester ||
+          a.subject.name.localeCompare(b.subject.name, "es"),
+      );
+    }
+    return baseGroups;
+  }, [apiSubjects, teachers, subjectSearch, teacherSearch, semesterSelection, sortBy]);
+
+  const publicProfiles = useMemo(() => {
+    const term = searchKey(teacherSearch);
+    const filtered = (reviewQuery.data?.teachers ?? [])
+      .filter((teacher) => teacher.departments.includes(careerName(career)))
+      .filter((teacher) => searchKey(teacher.name).includes(term))
+      .filter((teacher) => {
+        const parsedScore = Number(teacher.overall_score);
+        const score = Number.isFinite(parsedScore) ? parsedScore : null;
+        const ratingCount = Number(teacher.rating_count) || 0;
+        if (ratingFilter === "with-reviews") return ratingCount > 0;
+        if (ratingFilter === "green") return score != null && score > 70;
+        if (ratingFilter === "yellow")
+          return score != null && score > 30 && score <= 70;
+        if (ratingFilter === "red") return score != null && score <= 30;
+        return true;
+      });
+
+    return [...filtered].sort((a, b) => {
+      const scoreA = Number.isFinite(Number(a.overall_score))
+        ? Number(a.overall_score)
+        : -1;
+      const scoreB = Number.isFinite(Number(b.overall_score))
+        ? Number(b.overall_score)
+        : -1;
+      const countA = Number(a.rating_count) || 0;
+      const countB = Number(b.rating_count) || 0;
+
+      switch (sortBy) {
+        case "name-desc":
+          return b.name.localeCompare(a.name, "es");
+        case "rating-desc":
+          return scoreB - scoreA || countB - countA || a.name.localeCompare(b.name, "es");
+        case "rating-asc": {
+          const validA = scoreA >= 0 ? scoreA : 9999;
+          const validB = scoreB >= 0 ? scoreB : 9999;
+          return validA - validB || a.name.localeCompare(b.name, "es");
+        }
+        case "reviews-desc":
+        case "subjects-desc":
+          return countB - countA || scoreB - scoreA || a.name.localeCompare(b.name, "es");
+        case "name-asc":
+        default:
+          return a.name.localeCompare(b.name, "es");
+      }
+    });
+  }, [reviewQuery.data, career, teacherSearch, ratingFilter, sortBy]);
+
   return (
     <div className="container page">
       <div className="page-heading">
@@ -752,23 +864,21 @@ function CareerDirectory() {
           <div className="eyebrow">CARRERA</div>
           <h1>{careerName(career)}</h1>
           <p>
-            Perfiles y calificaciones públicas del departamento. Estas reseñas
-            no verifican asignaciones a materias.
+            Perfiles públicos del departamento y retículas oficiales (planes
+            vigentes, anteriores, a distancia y posgrados).
           </p>
         </div>
       </div>
-      <div className="directory-filters">
-        {subjects.length > 0 && (
-          <label className="search-box">
-            <Search size={19} strokeWidth={1.8} aria-hidden="true" />
-            <input
-              value={subjectSearch}
-              onChange={(event) => setSubjectSearch(event.target.value)}
-              placeholder="Buscar materia..."
-              aria-label="Buscar materia"
-            />
-          </label>
-        )}
+      <div className="directory-filters directory-filters-extended">
+        <label className="search-box">
+          <Search size={19} strokeWidth={1.8} aria-hidden="true" />
+          <input
+            value={subjectSearch}
+            onChange={(event) => setSubjectSearch(event.target.value)}
+            placeholder="Buscar materia o clave..."
+            aria-label="Buscar materia o clave"
+          />
+        </label>
         <label className="search-box">
           <Search size={19} strokeWidth={1.8} aria-hidden="true" />
           <input
@@ -778,16 +888,129 @@ function CareerDirectory() {
             aria-label="Buscar docente"
           />
         </label>
-        {subjects.length > 0 && (
-          <SemesterPicker
-            value={semesterSelection}
-            onChange={(value) => {
-              setSemesterSelection(value);
-              saveSemesterSelection(career, value);
-            }}
-          />
-        )}
+        <SemesterPicker
+          value={semesterSelection}
+          onChange={(value) => {
+            setSemesterSelection(value);
+            saveSemesterSelection(career, value);
+          }}
+        />
+        <label className="filter-select-box">
+          <span>Ordenar</span>
+          <select
+            aria-label="Ordenar resultados"
+            value={sortBy}
+            onChange={(event) =>
+              setSortBy(event.target.value as TeacherSortOption)
+            }
+          >
+            <option value="name-asc">Alfabético (A–Z)</option>
+            <option value="name-desc">Alfabético (Z–A)</option>
+            <option value="rating-desc">Mejor calificación</option>
+            <option value="rating-asc">Menor calificación</option>
+            <option value="reviews-desc">Más reseñas</option>
+            <option value="subjects-desc">Más materias / reseñas</option>
+          </select>
+        </label>
+        <label className="filter-select-box">
+          <span>Calificación</span>
+          <select
+            aria-label="Filtrar por calificación"
+            value={ratingFilter}
+            onChange={(event) =>
+              setRatingFilter(event.target.value as RatingFilterOption)
+            }
+          >
+            <option value="all">Todas</option>
+            <option value="green">Alta (71–100)</option>
+            <option value="yellow">Media (31–70)</option>
+            <option value="red">Baja (0–30)</option>
+            <option value="with-reviews">Con reseñas</option>
+          </select>
+        </label>
       </div>
+      {activePlan && (
+        <section className="subject-section">
+          <div className="subject-heading">
+            <div>
+              <span>
+                PLAN DE ESTUDIOS · {activePlan.degree.toUpperCase()} ·{" "}
+                {activePlan.modality.toUpperCase()}
+              </span>
+              <h2>
+                {activePlan.careerName} — {activePlan.moduleCode}
+              </h2>
+              <p className="plan-directory-meta">
+                {activePlan.specialty} ·{" "}
+                <span
+                  className={`plan-badge${
+                    activePlan.statusLabel.includes("NUEVA")
+                      ? " plan-badge-new"
+                      : activePlan.isLegacy
+                        ? " plan-badge-legacy"
+                        : ""
+                  }`}
+                >
+                  {activePlan.statusLabel}
+                </span>
+              </p>
+            </div>
+            <div className="plan-directory-controls">
+              <label className="filter-select-box">
+                <span>Plan / Retícula ({STUDY_PLANS.length})</span>
+                <select
+                  aria-label="Seleccionar plan de estudios"
+                  value={activePlan.id}
+                  onChange={(event) => setSelectedPlanId(event.target.value)}
+                >
+                  {careerPlans.length > 0 && (
+                    <optgroup label={`Planes de ${careerName(career)}`}>
+                      {careerPlans.map((plan) => (
+                        <option key={plan.id} value={plan.id}>
+                          {plan.moduleCode} ({plan.modality}) — {plan.specialty}{" "}
+                          [{plan.statusLabel}]
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
+                  <optgroup label="Todos los demás planes (24 en total)">
+                    {otherPlans.map((plan) => (
+                      <option key={plan.id} value={plan.id}>
+                        {plan.careerName} · {plan.moduleCode} ({plan.modality}) —{" "}
+                        {plan.statusLabel}
+                      </option>
+                    ))}
+                  </optgroup>
+                </select>
+              </label>
+              <small>
+                {filteredPlanSubjects.length} de {planSubjects.length} materias
+              </small>
+            </div>
+          </div>
+          {filteredPlanSubjects.length ? (
+            <div className="plan-subjects-grid">
+              {filteredPlanSubjects.map((subject) => (
+                <div className="plan-subject-chip" key={subject.id}>
+                  <div className="plan-subject-top">
+                    <span>Semestre {subject.semester}</span>
+                    {subject.course_code && <code>{subject.course_code}</code>}
+                  </div>
+                  <strong>{subject.name}</strong>
+                  {subject.credits != null && (
+                    <small>{subject.credits} créditos</small>
+                  )}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="state">
+              No hay materias del plan que coincidan con el semestre o búsqueda
+              actual.
+            </div>
+          )}
+        </section>
+      )}
       {reviewQuery.isPending ? (
         <Loading />
       ) : (
