@@ -1,7 +1,7 @@
 import json
 import os
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 json_path = os.path.join(BASE_DIR, "data", "htb_data.json")
 js_path = os.path.join(BASE_DIR, "js", "htb_data.js")
 

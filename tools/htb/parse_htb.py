@@ -1,7 +1,11 @@
 import re
 import json
+import sys
 
-with open('/home/rodrigo47363/.gemini/antigravity/brain/b9878984-a7df-41b5-a7e5-6d4337988a70/.system_generated/steps/308/content.md', 'r') as f:
+if len(sys.argv) != 2:
+    sys.exit("Uso: python3 parse_htb.py <archivo.html>")
+
+with open(sys.argv[1], 'r', encoding='utf-8') as f:
     html = f.read()
 
 # Nuxt payload is usually in <script id="__NUXT_DATA__" type="application/json">

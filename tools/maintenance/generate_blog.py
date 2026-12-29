@@ -6,7 +6,10 @@ import logging
 # Configuración de logs para auditoría de errores
 logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
 
-POSTS_DIR = 'posts'
+# Legacy helper. Canonical blog generation is build.py (JSON-driven, templates/).
+# This script expects markdown posts in a posts-md/ directory, which is not
+# part of the current site structure.
+POSTS_DIR = 'posts-md'
 OUTPUT_FILE = 'data/articulos.json'
 
 def parse_markdown(filepath):

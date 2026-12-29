@@ -115,8 +115,8 @@ def parse_htb_data(filepath):
     return paths
 
 if __name__ == "__main__":
-    BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    filepath = os.path.join(BASE_DIR, 'tools', 'modulos_htb.txt')
+    BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    filepath = os.path.join(BASE_DIR, 'tools', 'htb', 'modulos_htb.txt')
     if not os.path.exists(filepath):
         print(f"Error: File {filepath} not found.")
         exit(1)

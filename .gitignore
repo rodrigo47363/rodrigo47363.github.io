@@ -1,11 +1,12 @@
+# Python
 venv/
 __pycache__/
 *.pyc
+
+# OS / editor
 .DS_Store
 .vscode/
 *.log
-venv/
-__pycache__/
-*.pyc
-.DS_Store
-.vscode/
+
+# Node (nested project has its own .gitignore too)
+node_modules/

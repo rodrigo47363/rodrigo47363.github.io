@@ -4,26 +4,26 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://giscus.app https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://giscus.app https://cdnjs.cloudflare.com; img-src 'self' https://avatars.githubusercontent.com https://img.shields.io https://images.unsplash.com https://academy.hackthebox.com https://www.hackthebox.com https://tryhackme-badges.s3.amazonaws.com https://github-stats-extended.vercel.app https://streak-stats.demolab.com https://readme-typing-svg.demolab.com https://secure.gravatar.com data:; connect-src 'self' https://api.github.com; font-src 'self' https://fonts.gstatic.com; form-action 'self' https://formspree.io; frame-src https://giscus.app; object-src 'none'; base-uri 'self';">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Cómo revertimos el firmware InsydeH2O y el servicio NitroSense para construir AcerSense Pro v2.1.0: suite nativa en Rust con paridad total de hardware en Linux a 6,122 RPM, 25 temas ergonómicos WCAG AAA y motor multilingüe.">
+    <meta name="description" content="Cómo revertimos el firmware InsydeH2O y el servicio NitroSense de Windows para construir una suite nativa en Rust con paridad total de hardware en Linux a 6,122 RPM.">
     <meta name="author" content="Rodrigo47363">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="canonical" href="https://rodrigo47363.github.io/posts/acersense-linux-rust.html">
     
     <!-- Open Graph / Redes Sociales -->
     <meta property="og:site_name" content="Rodrigo47363 | Pentesting &amp; Software Architecture">
-    <meta property="og:title" content="AcerSense Pro v2.1.0: Reversing de BIOS InsydeH2O y Control de Hardware en Linux con Rust - Mi Portafolio">
-    <meta property="og:description" content="Cómo revertimos el firmware InsydeH2O y el servicio NitroSense para construir AcerSense Pro v2.1.0: suite nativa en Rust con paridad total de hardware en Linux a 6,122 RPM, 25 temas ergonómicos WCAG AAA y motor multilingüe.">
-    <meta property="og:image" content="https://rodrigo47363.github.io/img/acersense_gui_dashboard.png">
+    <meta property="og:title" content="AcerSense Pro: Reversing de BIOS InsydeH2O y Control de Hardware en Linux con Rust - Mi Portafolio">
+    <meta property="og:description" content="Cómo revertimos el firmware InsydeH2O y el servicio NitroSense de Windows para construir una suite nativa en Rust con paridad total de hardware en Linux a 6,122 RPM.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=1000">
     <meta property="og:url" content="https://rodrigo47363.github.io/posts/acersense-linux-rust.html">
     <meta property="og:type" content="article">
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="AcerSense Pro v2.1.0: Reversing de BIOS InsydeH2O y Control de Hardware en Linux con Rust - Mi Portafolio">
-    <meta name="twitter:description" content="Cómo revertimos el firmware InsydeH2O y el servicio NitroSense para construir AcerSense Pro v2.1.0: suite nativa en Rust con paridad total de hardware en Linux a 6,122 RPM, 25 temas ergonómicos WCAG AAA y motor multilingüe.">
-    <meta name="twitter:image" content="https://rodrigo47363.github.io/img/acersense_gui_dashboard.png">
-    <meta name="theme-color" content="#3b82f6">
-    <title>AcerSense Pro v2.1.0: Reversing de BIOS InsydeH2O y Control de Hardware en Linux con Rust - Mi Portafolio</title>
+    <meta name="twitter:title" content="AcerSense Pro: Reversing de BIOS InsydeH2O y Control de Hardware en Linux con Rust - Mi Portafolio">
+    <meta name="twitter:description" content="Cómo revertimos el firmware InsydeH2O y el servicio NitroSense de Windows para construir una suite nativa en Rust con paridad total de hardware en Linux a 6,122 RPM.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=1000">
+    <meta name="theme-color" content="#720917">
+    <title>AcerSense Pro: Reversing de BIOS InsydeH2O y Control de Hardware en Linux con Rust - Mi Portafolio</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -212,231 +212,6 @@
         width: 100%;
         border: none;
     }
-    
-    /* --- Galería Visual de Capacidades Pro --- */
-    .gallery-container {
-        margin: 35px 0 25px 0;
-    }
-    .gallery-filter-bar {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 22px;
-        justify-content: center;
-    }
-    .gallery-filter-btn {
-        background: rgba(255, 255, 255, 0.05);
-        color: var(--text-color, #e2e8f0);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        padding: 7px 15px;
-        border-radius: 999px;
-        font-size: 0.82em;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.25s ease;
-        backdrop-filter: blur(8px);
-    }
-    .gallery-filter-btn:hover,
-    .gallery-filter-btn.active {
-        background: var(--accent-color, #3b82f6);
-        color: #ffffff;
-        border-color: var(--accent-color, #3b82f6);
-        box-shadow: 0 4px 16px rgba(59, 130, 246, 0.35);
-        transform: translateY(-1px);
-    }
-    .gallery-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-        gap: 22px;
-    }
-    .gallery-card {
-        background: rgba(18, 22, 34, 0.55);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 16px;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease;
-        position: relative;
-    }
-    .gallery-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
-        border-color: rgba(59, 130, 246, 0.4);
-    }
-    .gallery-img-wrapper {
-        position: relative;
-        overflow: hidden;
-        cursor: zoom-in;
-        background: #000;
-        aspect-ratio: 16 / 9;
-    }
-    .gallery-img-wrapper img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        transition: transform 0.4s ease, filter 0.4s ease;
-        border-radius: 0;
-    }
-    .gallery-card:hover .gallery-img-wrapper img {
-        transform: scale(1.04);
-    }
-    .gallery-badge {
-        position: absolute;
-        top: 12px;
-        left: 12px;
-        padding: 4px 10px;
-        border-radius: 6px;
-        font-size: 0.72em;
-        font-weight: 700;
-        letter-spacing: 0.5px;
-        text-transform: uppercase;
-        backdrop-filter: blur(8px);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-        z-index: 2;
-    }
-    .gallery-zoom-hint {
-        position: absolute;
-        bottom: 10px;
-        right: 10px;
-        background: rgba(0, 0, 0, 0.65);
-        color: #fff;
-        padding: 4px 9px;
-        border-radius: 6px;
-        font-size: 0.72em;
-        font-weight: 600;
-        backdrop-filter: blur(6px);
-        opacity: 0.85;
-        transition: opacity 0.2s ease, background 0.2s ease;
-        z-index: 2;
-        display: flex;
-        align-items: center;
-        gap: 5px;
-    }
-    .gallery-card:hover .gallery-zoom-hint {
-        opacity: 1;
-        background: rgba(0, 0, 0, 0.9);
-    }
-    .gallery-content {
-        padding: 16px 18px 18px 18px;
-        display: flex;
-        flex-direction: column;
-        flex: 1;
-    }
-    .gallery-title {
-        font-size: 1.05em;
-        font-weight: 700;
-        margin: 0 0 8px 0;
-        color: var(--accent-color, #3b82f6);
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-    .gallery-desc {
-        font-size: 0.88em;
-        line-height: 1.6;
-        opacity: 0.85;
-        margin: 0 0 14px 0;
-        flex: 1;
-    }
-    .gallery-specs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        padding-top: 10px;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
-        font-size: 0.75em;
-    }
-    .gallery-spec-pill {
-        background: rgba(255, 255, 255, 0.06);
-        padding: 3px 8px;
-        border-radius: 4px;
-        font-family: monospace;
-        color: rgba(255, 255, 255, 0.85);
-        border: 1px solid rgba(255, 255, 255, 0.05);
-    }
-    @keyframes fadeInCard {
-        from { opacity: 0; transform: scale(0.97); }
-        to { opacity: 1; transform: scale(1); }
-    }
-    /* Lightbox Modal */
-    .lightbox-modal {
-        display: none;
-        position: fixed;
-        inset: 0;
-        background: rgba(8, 11, 18, 0.94);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        z-index: 99999;
-        justify-content: center;
-        align-items: center;
-        padding: 24px;
-        box-sizing: border-box;
-        cursor: zoom-out;
-        opacity: 0;
-        transition: opacity 0.25s ease;
-    }
-    .lightbox-modal.active {
-        display: flex;
-        opacity: 1;
-    }
-    .lightbox-content-box {
-        max-width: 1200px;
-        width: 100%;
-        max-height: 94vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        position: relative;
-        cursor: default;
-    }
-    .lightbox-img {
-        max-width: 100%;
-        max-height: 78vh;
-        object-fit: contain;
-        border-radius: 12px;
-        box-shadow: 0 16px 50px rgba(0, 0, 0, 0.85);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-    .lightbox-caption {
-        margin-top: 14px;
-        text-align: center;
-        color: #fff;
-        max-width: 800px;
-    }
-    .lightbox-caption h4 {
-        margin: 0 0 4px 0;
-        color: var(--accent-color, #3b82f6);
-        font-size: 1.18em;
-    }
-    .lightbox-caption p {
-        margin: 0;
-        font-size: 0.9em;
-        opacity: 0.85;
-        line-height: 1.5;
-    }
-    .lightbox-close {
-        position: absolute;
-        top: -42px;
-        right: 0;
-        background: rgba(255, 255, 255, 0.15);
-        color: #fff;
-        border: none;
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        font-size: 20px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: background 0.2s, transform 0.2s;
-    }
-    .lightbox-close:hover {
-        background: rgba(239, 68, 68, 0.85);
-        transform: scale(1.08);
-    }
 </style>
 
 <main id="main-content">
@@ -445,18 +220,18 @@
             <nav aria-label="breadcrumb" style="margin-bottom: 20px; text-align: left; opacity: 0.8; font-size: 0.95em; font-weight: 600;">
                 <a href="../pages/blog.html" style="color: var(--accent-color); text-decoration: none;">Blog</a> <span style="margin: 0 8px;">&gt;</span> <span>Lectura</span>
             </nav>
-            <span class="post-date">12 Octubre, 2026 &bull; ⏱️ 7 min de lectura</span>
-            <h1 class="post-title">AcerSense Pro v2.1.0: Reversing de BIOS InsydeH2O y Control de Hardware en Linux con Rust</h1>
+            <span class="post-date">03 Septiembre, 2026 &bull; ⏱️ 5 min de lectura</span>
+            <h1 class="post-title">AcerSense Pro: Reversing de BIOS InsydeH2O y Control de Hardware en Linux con Rust</h1>
         </div>
 
         <div class="post-content">
-            <p>Uno de los mayores dolores de cabeza para cualquier usuario de Linux en laptops gaming (como las series <strong>Acer Nitro 5</strong> y <strong>Predator Helios</strong>) es la ausencia total de software oficial para gestionar los ventiladores, los perfiles de energía, el umbral de carga de la batería y la iluminación RGB del teclado. Durante años, los usuarios han tenido que conformarse con curvas automáticas mediocres impuestas por la BIOS o scripts lentos que no sincronizaban ambas turbinas.</p>
+            <p>Uno de los mayores dolores de cabeza para cualquier usuario de Linux en laptops gaming (como las series <strong>Acer Nitro 5</strong> y <strong>Predator Helios</strong>) es la ausencia total de software oficial para gestionar los ventiladores, el umbral de carga de la batería y la iluminación RGB del teclado. Durante años, los usuarios han tenido que conformarse con curvas automáticas mediocres impuestas por la BIOS o scripts lentos que no sincronizaban ambas turbinas.</p>
 
-<p>En este artículo detallo el proceso técnico de <strong>ingeniería inversa de firmware UEFI (InsydeH2O)</strong>, el análisis de opcodes WMI/ACPI en Ring-0 y Ring -2 (SMM), y la construcción de <strong><a href="https://github.com/rodrigo47363/acersense-linux" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color); font-weight: bold;">AcerSense Pro Linux v2.1.0 (Rust Edition)</a></strong>: una suite completa escrita 100% en <strong>Rust</strong> con interfaz acelerada por GPU a 60+ FPS, 25 temas visuales ergonómicos (WCAG AAA), motor multilingüe nativo (10 idiomas), gestión de perfiles de energía EPP y soporte nativo para barras de estado (Waybar, Polybar e i3blocks).</p>
+<p>En este artículo detallo el proceso técnico de <strong>ingeniería inversa de firmware UEFI (InsydeH2O)</strong>, el análisis de opcodes WMI/ACPI en Ring-0 y Ring -2 (SMM), y la construcción de <strong><a href="https://github.com/rodrigo47363/acersense-linux" target="_blank" style="color: var(--accent-color); font-weight: bold;">AcerSense Pro Linux v2.0</a></strong>: una suite completa escrita 100% en <strong>Rust</strong> con interfaz acelerada por GPU a 60+ FPS.</p>
 
 <div style="text-align: center; margin: 30px 0;">
     <img src="../img/acersense_gui_dashboard.png" alt="AcerSense Pro Dashboard en Linux" style="max-width: 100%; border-radius: 12px; box-shadow: 0 8px 32px rgba(0, 240, 255, 0.15); border: 1px solid rgba(0, 240, 255, 0.2);">
-    <p style="font-size: 0.85em; opacity: 0.7; margin-top: 8px;">Dashboard nativo en Rust (egui/eframe) corriendo sobre Parrot OS / BSPWM con telemetría en vivo y turbinas a 6,122 RPM</p>
+    <p style="font-size: 0.85em; opacity: 0.7; margin-top: 8px;">Dashboard nativo en Rust (egui/eframe) corriendo sobre Parrot OS / BSPWM</p>
 </div>
 
 <h3 style="color: var(--accent-color); margin-top: 35px;">1. El Problema: El Candado Térmico de la GPU en Linux</h3>
@@ -504,27 +279,27 @@ echo "\_SB.PCI0.WMID.WMBH 1 0x0E 0x820009" &gt; /proc/acpi/call
 echo "\_SB.PCI0.WMID.WMBH 1 0x10 0x6404" &gt; /proc/acpi/call</code></pre>
 <p>La turbina de la GPU rompió el candado SMM alcanzando su <strong>récord físico de 6,122 RPM</strong> de forma estable y sostenida.</p>
 
-<h3 style="color: var(--accent-color); margin-top: 35px;">3. ¿Por qué reescribir la suite en Rust? (Benchmarks v2.1.0)</h3>
+<h3 style="color: var(--accent-color); margin-top: 35px;">3. ¿Por qué reescribir la suite en Rust?</h3>
 <p>Las primeras iteraciones del proyecto utilizaban Python y PyQt5. Aunque funcionales, presentaban problemas intrínsecos para software de administración de sistemas:</p>
 <ul>
     <li><strong>Consumo de memoria elevado:</strong> ~52 MB para una interfaz básica (y más de 280 MB en el NitroSense original de Windows con sus 3 servicios en segundo plano).</li>
     <li><strong>Latencia en arranque:</strong> El intérprete de Python requería ~180 ms para inicializarse al consultar telemetría por CLI.</li>
 </ul>
 
-<p>La reescritura en <strong>Rust puro (v2.1.0)</strong> demostró una eficiencia radical:</p>
+<p>La versión <strong>2.0 en Rust puro</strong> cambió las reglas del juego:</p>
 
 <table style="width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.9em;">
     <thead>
         <tr style="border-bottom: 2px solid var(--accent-color); text-align: left;">
             <th style="padding: 10px;">Métrica</th>
             <th style="padding: 10px;">NitroSense (Windows)</th>
-            <th style="padding: 10px;">AcerSense Pro v2.1.0 (Rust)</th>
+            <th style="padding: 10px;">AcerSense Pro v2.0 (Rust)</th>
         </tr>
     </thead>
     <tbody>
         <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
             <td style="padding: 10px;"><strong>Uso de RAM</strong></td>
-            <td style="padding: 10px; color: #ef4444;">~280 MB (3 servicios)</td>
+            <td style="padding: 10px; color: #ef4444;">~280 MB</td>
             <td style="padding: 10px; color: #10b981; font-weight: bold;">~16 MB (GUI) / ~3 MB (CLI)</td>
         </tr>
         <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
@@ -537,237 +312,53 @@ echo "\_SB.PCI0.WMID.WMBH 1 0x10 0x6404" &gt; /proc/acpi/call</code></pre>
             <td style="padding: 10px;">45–120 ms (WMI COM)</td>
             <td style="padding: 10px; color: #10b981; font-weight: bold;">&lt; 150 µs (/proc/acpi/call directo)</td>
         </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+        <tr>
             <td style="padding: 10px;"><strong>Tasa de Refresco GUI</strong></td>
             <td style="padding: 10px;">30 FPS</td>
             <td style="padding: 10px; color: #10b981; font-weight: bold;">60+ FPS (OpenGL / Hardware-Accelerated)</td>
         </tr>
-        <tr>
-            <td style="padding: 10px;"><strong>Empaquetado y Distribución</strong></td>
-            <td style="padding: 10px;">Instalador MSI propietario (~120 MB)</td>
-            <td style="padding: 10px; color: #10b981; font-weight: bold;">Paquete Debian (.deb) precompilado</td>
-        </tr>
     </tbody>
 </table>
 
-<h3 style="color: var(--accent-color); margin-top: 35px;">4. Innovaciones Técnicas de la Versión 2.1.0</h3>
-<p>La versión <strong>v2.1.0</strong> introduce un ecosistema integral tanto para estaciones de combate y auditorías de seguridad como para uso diario intensivo:</p>
-
+<h3 style="color: var(--accent-color); margin-top: 35px;">4. Características Implementadas</h3>
 <ul>
-    <li><strong>Sincronización Dual Extrema de Turbinas (5,400 / 6,122 RPM):</strong> Calibración de modulación de ancho de pulsos PWM a 8 bits (0–255) y mitigación de thermal throttling bajo cargas prolongadas de compilación o cracking de hashes.</li>
-    <li><strong>Suite Ergonómica de 25 Temas Visuales (WCAG AAA):</strong> Motor de estilizado reactivo con conmutación en caliente mediante el atajo <code>[T]</code>. Incluye paletas tácticas como <em>Red Audit (Offensive)</em>, <em>Tokyo Night</em>, <em>Neo Tokyo</em>, <em>Hacker Matrix</em>, <em>Nordic Calm</em>, <em>Everforest</em>, <em>Cyber Nitro</em> y variantes pastel accesibles.</li>
-    <li><strong>Motor Multilingüe Reactivo (10 Idiomas):</strong> Cambio dinámico instantáneo con la tecla <code>[L]</code> entre Español, Inglés, Francés, Alemán, Ruso, Chino Simplificado/Tradicional, Japonés, Coreano, Portugués e Italiano, con renderizado tipográfico nativo UTF-8/CJK.</li>
-    <li><strong>Gestión de Envolventes de Energía (EPP Power Envelopes):</strong> Conmutación instantánea entre perfiles térmicos (<code>Quiet</code>, <code>Balanced</code>, <code>Performance</code>, <code>Turbo</code>) que ajusta la política energética de la CPU en <code>/sys/devices/system/cpu/cpu*/power/energy_performance_preference</code>.</li>
-    <li><strong>Control de Iluminación RGB de 4 Zonas:</strong> Modos de hardware estático, respiración y onda con selección de color hexadecimal por zona independiente.</li>
-    <li><strong>Bloqueos Tácticos de Gaming y Operación:</strong> Supresión de tecla Windows (<code>WinKey Lock</code>), desactivación de Touchpad para evitar pulsaciones accidentales, y conmutación de LCD Overdrive (3ms).</li>
-    <li><strong>Protección Química de Batería (Battery Health Care al 80%):</strong> Límite directo en el registro del EC para prolongar el ciclo de vida útil de las celdas de litio durante sesiones de laboratorio conectadas a corriente alterna.</li>
-    <li><strong>Módulos Nativos para Polybar, Waybar e i3blocks:</strong> Salida formateada y JSON de alta velocidad con Nerd Fonts para barras de estado ligeras.</li>
-    <li><strong>Mapeo de la Tecla Física [N]:</strong> Detección del scancode <code>0xf5</code> mediante reglas UDEV/HWDB y mapeo a <code>XF86Launch1</code> para desplegar la GUI instantáneamente.</li>
+    <li><strong>Sincronización Dual de Ventiladores (5,400 / 6,122 RPM):</strong> Calibración de modulación de ancho de pulsos PWM a 8 bits (0–255).</li>
+    <li><strong>Protección de Batería al 80% (Battery Health Care):</strong> Límite químico directo en el microcontrolador para evitar la degradación de celdas de litio al estar conectado a CA.</li>
+    <li><strong>Control de Iluminación RGB 4 Zonas:</strong> Presets como <em>cyberpunk</em>, <em>toxic</em>, <em>ice</em> y selección hexadecimal por zona.</li>
+    <li><strong>Mapeo de la Tecla Física [N]:</strong> Detección del scancode <code>0xf5</code> mediante reglas UDEV/HWDB y mapeo a <code>XF86Launch1</code> para lanzar la GUI con una sola pulsación.</li>
+    <li><strong>Módulos Nativos para Polybar y JSON:</strong> Conmutación rápida en barras de estado mediante <code>acersense --polybar</code>.</li>
 </ul>
 
-<h4 style="color: var(--accent-color); margin-top: 32px; font-size: 1.3em; display: flex; align-items: center; gap: 10px;">
-    <span>📸</span> Galería Visual de Capacidades (Suite v2.1.0)
-</h4>
-<p style="font-size: 0.95em; opacity: 0.85; margin-bottom: 20px;">
-    Explora la suite táctica de <strong>AcerSense Pro</strong> en acción. Cada captura refleja una superficie de control directo sobre el hardware a resolución nativa de 1920x1080. <em>Haz clic sobre cualquier tarjeta para expandirla a pantalla completa en alta definición.</em>
-</p>
+<h3 style="color: var(--accent-color); margin-top: 35px;">5. Instalación y Uso</h3>
+<p>Puedes compilar directamente desde el código fuente o instalar el paquete Debian precompilado:</p>
 
-<div class="gallery-container">
-    <!-- Barra de Filtros Interactivos -->
-    <div class="gallery-filter-bar" role="tablist" aria-label="Filtrar galería de capacidades">
-        <button class="gallery-filter-btn active" data-filter="all">Todas las Capturas</button>
-        <button class="gallery-filter-btn" data-filter="themes">Temas Tácticos (WCAG AAA)</button>
-        <button class="gallery-filter-btn" data-filter="telemetry">Telemetría &amp; Curvas</button>
-        <button class="gallery-filter-btn" data-filter="hardware">Hardware &amp; RGB</button>
-        <button class="gallery-filter-btn" data-filter="system">Ajustes &amp; i18n</button>
-    </div>
-
-    <!-- Rejilla de Tarjetas -->
-    <div class="gallery-grid" id="galleryGrid">
-        
-        <!-- Tarjeta 1: Red Audit Offensive -->
-        <article class="gallery-card" data-category="themes" style="border-top: 3px solid #ef4444;">
-            <div class="gallery-img-wrapper" tabindex="0" role="button" aria-label="Ampliar captura del tema Red Audit (Offensive)">
-                <span class="gallery-badge" style="background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); color: #f87171;">🔴 Red Team Ops</span>
-                <span class="gallery-zoom-hint">🔍 1080p Full HD</span>
-                <img src="../img/acersense_red_audit.png" alt="Tema Red Audit (Offensive) en AcerSense Pro Linux" loading="lazy">
-            </div>
-            <div class="gallery-content">
-                <h5 class="gallery-title" style="color: #f87171;">Tema Red Audit (Offensive)</h5>
-                <p class="gallery-desc">Paleta de combate táctica de alto contraste, calibrada específicamente para ejercicios Red Team nocturnos y terminales con cero fatiga visual.</p>
-                <div class="gallery-specs">
-                    <span class="gallery-spec-pill">Atajo: [T]</span>
-                    <span class="gallery-spec-pill">WCAG: AAA (12.4:1)</span>
-                    <span class="gallery-spec-pill">Target: Auditoría Nocturna</span>
-                    <span class="gallery-spec-pill">Fondo: #0D0507</span>
-                </div>
-            </div>
-        </article>
-
-        <!-- Tarjeta 2: Hacker Matrix -->
-        <article class="gallery-card" data-category="themes" style="border-top: 3px solid #10b981;">
-            <div class="gallery-img-wrapper" tabindex="0" role="button" aria-label="Ampliar captura del tema Hacker Matrix">
-                <span class="gallery-badge" style="background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399;">🟢 Cyberpunk / CRT</span>
-                <span class="gallery-zoom-hint">🔍 1080p Full HD</span>
-                <img src="../img/acersense_hacker_matrix.png" alt="Tema Hacker Matrix CRT en AcerSense Pro Linux" loading="lazy">
-            </div>
-            <div class="gallery-content">
-                <h5 class="gallery-title" style="color: #34d399;">Tema Hacker Matrix (Terminal Green)</h5>
-                <p class="gallery-desc">Estética de consola hacker inspirada en monitores de fósforo verde con acentos monocromáticos de alta legibilidad técnica.</p>
-                <div class="gallery-specs">
-                    <span class="gallery-spec-pill">Atajo: [T]</span>
-                    <span class="gallery-spec-pill">Fósforo P1: #00FF66</span>
-                    <span class="gallery-spec-pill">Paleta: 25 Temas Hub</span>
-                    <span class="gallery-spec-pill">Target: Consola &amp; Tiling WM</span>
-                </div>
-            </div>
-        </article>
-
-        <!-- Tarjeta 3: Telemetría en Vivo -->
-        <article class="gallery-card" data-category="telemetry" style="border-top: 3px solid #06b6d4;">
-            <div class="gallery-img-wrapper" tabindex="0" role="button" aria-label="Ampliar captura de Telemetría y Monitorización de Sensores">
-                <span class="gallery-badge" style="background: rgba(6, 182, 212, 0.2); border: 1px solid rgba(6, 182, 212, 0.4); color: #22d3ee;">⚡ Telemetría 60 FPS</span>
-                <span class="gallery-zoom-hint">🔍 1080p Full HD</span>
-                <img src="../img/acersense_telemetry_monitoring.png" alt="Telemetría y Monitorización de Sensores Térmicos en Linux" loading="lazy">
-            </div>
-            <div class="gallery-content">
-                <h5 class="gallery-title" style="color: #22d3ee;">Telemetría &amp; Monitorización Dinámica</h5>
-                <p class="gallery-desc">Gráficos de telemetría en tiempo real acelerados por GPU (OpenGL/egui) monitoreando temperaturas de silicio, curvas de RPM y frecuencias.</p>
-                <div class="gallery-specs">
-                    <span class="gallery-spec-pill">OpenGL: 60+ FPS</span>
-                    <span class="gallery-spec-pill">Sensores: CPU / GPU Dual</span>
-                    <span class="gallery-spec-pill">PWM: 8-bit (0–255)</span>
-                    <span class="gallery-spec-pill">Latencia: &lt; 150 µs</span>
-                </div>
-            </div>
-        </article>
-
-        <!-- Tarjeta 4: Escenarios de Energía y Gobernadores EPP -->
-        <article class="gallery-card" data-category="system" style="border-top: 3px solid #f59e0b;">
-            <div class="gallery-img-wrapper" tabindex="0" role="button" aria-label="Ampliar captura de Gestión de Perfiles Energéticos y EPP">
-                <span class="gallery-badge" style="background: rgba(245, 158, 11, 0.2); border: 1px solid rgba(245, 158, 11, 0.4); color: #fbbf24;">🔋 EPP Envelopes</span>
-                <span class="gallery-zoom-hint">🔍 1080p Full HD</span>
-                <img src="../img/acersense_power_scenarios.png" alt="Gestión de Perfiles Energéticos y EPP en Linux" loading="lazy">
-            </div>
-            <div class="gallery-content">
-                <h5 class="gallery-title" style="color: #fbbf24;">Perfiles Térmicos &amp; Gobernadores EPP</h5>
-                <p class="gallery-desc">Conmutación de envolventes de energía entre Quiet, Balanced, Performance y Turbo con inyección directa en energy_performance_preference de la CPU.</p>
-                <div class="gallery-specs">
-                    <span class="gallery-spec-pill">Envolventes: 4 Perfiles</span>
-                    <span class="gallery-spec-pill">Sysfs: CPU EPP</span>
-                    <span class="gallery-spec-pill">Governors: Dinámicos</span>
-                    <span class="gallery-spec-pill">Sincronización AC/Batería</span>
-                </div>
-            </div>
-        </article>
-
-        <!-- Tarjeta 5: Iluminación RGB 4 Zonas -->
-        <article class="gallery-card" data-category="hardware" style="border-top: 3px solid #a855f7;">
-            <div class="gallery-img-wrapper" tabindex="0" role="button" aria-label="Ampliar captura del Control de Teclado RGB 4 Zonas">
-                <span class="gallery-badge" style="background: rgba(168, 85, 247, 0.2); border: 1px solid rgba(168, 85, 247, 0.4); color: #c084fc;">🌈 Aura RGB 4-Zone</span>
-                <span class="gallery-zoom-hint">🔍 1080p Full HD</span>
-                <img src="../img/acersense_rgb_keyboard.png" alt="Control de Teclado RGB 4 Zonas en Linux" loading="lazy">
-            </div>
-            <div class="gallery-content">
-                <h5 class="gallery-title" style="color: #c084fc;">Iluminación Teclado RGB 4 Zonas</h5>
-                <p class="gallery-desc">Control por zonas independientes del teclado con efectos de onda, respiración y presets estáticos, con inyección directa de colores hexadecimales.</p>
-                <div class="gallery-specs">
-                    <span class="gallery-spec-pill">Zonas: 4 Independientes</span>
-                    <span class="gallery-spec-pill">Modos: Wave / Breath / Static</span>
-                    <span class="gallery-spec-pill">Selector: Hex Input</span>
-                    <span class="gallery-spec-pill">Controlador: HID / WMI</span>
-                </div>
-            </div>
-        </article>
-
-        <!-- Tarjeta 6: Ajustes de Sistema y Matriz Multilingüe -->
-        <article class="gallery-card" data-category="system" style="border-top: 3px solid #3b82f6;">
-            <div class="gallery-img-wrapper" tabindex="0" role="button" aria-label="Ampliar captura del Panel de Ajustes y Motor Multilingüe">
-                <span class="gallery-badge" style="background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(59, 130, 246, 0.4); color: #60a5fa;">🌐 i18n &amp; 25 Temas Hub</span>
-                <span class="gallery-zoom-hint">🔍 1080p Full HD</span>
-                <img src="../img/acersense_system_settings.png" alt="Ajustes de Sistema y Matriz Multilingüe 10 Idiomas" loading="lazy">
-            </div>
-            <div class="gallery-content">
-                <h5 class="gallery-title" style="color: #60a5fa;">Ajustes de Sistema &amp; Matriz i18n</h5>
-                <p class="gallery-desc">Selector interactivo de los 25 temas visuales, motor de traducción en 10 idiomas con renderizado de glifos CJK/UTF-8 y calibración de offsets térmicos.</p>
-                <div class="gallery-specs">
-                    <span class="gallery-spec-pill">Idiomas: 10 Matrices</span>
-                    <span class="gallery-spec-pill">Atajo: [L] Hotkey</span>
-                    <span class="gallery-spec-pill">Fonts: UTF-8 / Kanjis</span>
-                    <span class="gallery-spec-pill">Offsets: EC 0x10–0x24</span>
-                </div>
-            </div>
-        </article>
-
-    </div>
-</div>
-
-<h3 style="color: var(--accent-color); margin-top: 35px;">5. Instalación y Empaquetado</h3>
-<p>AcerSense Pro v2.1.0 está disponible en formato <strong>.deb</strong> para Debian, Parrot OS, Ubuntu y Kali Linux, así como en código fuente para compilación con Cargo:</p>
-
-<pre><code># Opción 1: Paquete Debian Oficial (.deb precompilado)
-sudo dpkg -i acersense_2.1.0_amd64.deb
-sudo apt-get install -f
-
-# Opción 2: Instalador Automatizado con resolución de dependencias y udev
+<pre><code># Clonar repositorio
 git clone https://github.com/rodrigo47363/acersense-linux.git
 cd acersense-linux
+
+# Instalador automatizado
 sudo ./install.sh
 
-# Opción 3: Compilación directa con Cargo
-cargo build --release
-sudo install -m 755 target/release/acersense /usr/local/bin/
-sudo install -m 755 target/release/acersense-gui /usr/local/bin/</code></pre>
+# O compilar con Cargo
+cargo build --release</code></pre>
 
-<h3 style="color: var(--accent-color); margin-top: 35px;">6. Comandos Tácticos por CLI y Barras de Estado</h3>
-<p>Para automatizar perfiles en scripts de inicio, auditorías o atajos de teclado:</p>
-
-<pre><code># Telemetría completa de sensores y estado térmico
+<p>Comandos tácticos desde la terminal:</p>
+<pre><code># Ver telemetría completa de sensores
 acersense status
 
-# Forzar ventiladores al 100% (6,122 RPM) para sesiones de Hashcat o pruebas de estrés
+# Forzar ventiladores al 100% para sesiones de cracking de contraseñas (Hashcat)
 acersense fan --mode max
 
-# Conmutar envolvente de energía a Turbo (máximo rendimiento CPU)
-acersense profile --set turbo
-
-# Activar modo silencioso (Quiet) para biblioteca o terminal sigilosa
-acersense profile --set quiet
-
-# Activar protección química de batería al 80%
+# Activar límite de carga de batería al 80%
 acersense battery --limit-80 on
-
-# Cambiar idioma a Español y tema visual a Red Audit
-acersense lang es
-acersense theme "Red Audit (Offensive)"
-
-# Configurar bloqueos tácticos de gaming
-acersense gaming --winkey off --touchpad off --overdrive on
 
 # Lanzar interfaz gráfica interactiva
 acersense-gui</code></pre>
 
-<p>Integración en <strong>Waybar</strong> (<code>~/.config/waybar/config</code>):</p>
-<pre><code class="language-json">"custom/acersense": {
-    "exec": "acersense --waybar",
-    "return-type": "json",
-    "interval": 2,
-    "format": "{}",
-    "on-click": "acersense-gui"
-}</code></pre>
-
-<p>Integración en <strong>Polybar</strong> (<code>~/.config/polybar/config.ini</code>):</p>
-<pre><code class="language-ini">[module/acersense]
-type = custom/script
-exec = acersense --polybar
-interval = 2
-click-left = acersense-gui
-format-foreground = #00f0ff</code></pre>
-
 <h3 style="color: var(--accent-color); margin-top: 35px;">Conclusión</h3>
-<p>Con <strong>AcerSense Pro Linux v2.1.0</strong> demostramos que la ingeniería inversa de bajo nivel combinada con el poder y seguridad de memoria de <strong>Rust</strong> permite crear utilidades de hardware que no solo igualan, sino que superan con creces en rendimiento, latencia, consumo y diseño a las herramientas privativas de los fabricantes en Windows.</p>
+<p>Con <strong>AcerSense Pro</strong> demostramos que la ingeniería inversa de bajo nivel combinada con el poder y seguridad de memoria de <strong>Rust</strong> permite crear utilidades de hardware que superan con creces en rendimiento, consumo y estética a las herramientas privativas de los fabricantes en Windows.</p>
 
-<p>El código es 100% libre bajo licencia GPL-3.0 y está disponible para la comunidad en GitHub: <a href="https://github.com/rodrigo47363/acersense-linux" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color); font-weight: bold;">github.com/rodrigo47363/acersense-linux</a>.</p>
+<p>El código es 100% de código abierto bajo licencia GPL-3.0 y está disponible en GitHub: <a href="https://github.com/rodrigo47363/acersense-linux" target="_blank" style="color: var(--accent-color); font-weight: bold;">github.com/rodrigo47363/acersense-linux</a>.</p>
         </div>
         
         <!-- Navegación Siguiente/Anterior -->
@@ -832,18 +423,6 @@ format-foreground = #00f0ff</code></pre>
         
         <a href="../pages/blog.html" class="btn-link">← Volver al Blog</a>
     </article>
-
-    <!-- Modal Lightbox Fullscreen para Galería 1080p -->
-    <div class="lightbox-modal" id="galleryLightboxModal" role="dialog" aria-modal="true" aria-label="Visualizador de capturas a resolución nativa">
-        <div class="lightbox-content-box">
-            <button class="lightbox-close" id="lightboxCloseBtn" aria-label="Cerrar vista a pantalla completa">&times;</button>
-            <img class="lightbox-img" id="lightboxImg" src="" alt="">
-            <div class="lightbox-caption">
-                <h4 id="lightboxTitle"></h4>
-                <p id="lightboxDesc"></p>
-            </div>
-        </div>
-    </div>
 </main>
 
 
@@ -870,81 +449,5 @@ format-foreground = #00f0ff</code></pre>
         </div>
     </div>
 
-    <!-- Script de Interactividad para Galería y Lightbox 1080p -->
-    <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        // 1. Filtrado dinámico por categorías
-        const filterBtns = document.querySelectorAll('.gallery-filter-btn');
-        const cards = document.querySelectorAll('.gallery-card');
-
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                const filter = btn.getAttribute('data-filter');
-
-                cards.forEach(card => {
-                    const category = card.getAttribute('data-category');
-                    if (filter === 'all' || category === filter) {
-                        card.style.display = 'flex';
-                        card.style.animation = 'fadeInCard 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            });
-        });
-
-        // 2. Lightbox Modal Fullscreen a 1080p nativo
-        const modal = document.getElementById('galleryLightboxModal');
-        const modalImg = document.getElementById('lightboxImg');
-        const modalTitle = document.getElementById('lightboxTitle');
-        const modalDesc = document.getElementById('lightboxDesc');
-        const closeBtn = document.getElementById('lightboxCloseBtn');
-
-        if (modal && modalImg) {
-            document.querySelectorAll('.gallery-img-wrapper').forEach(wrapper => {
-                const openModal = () => {
-                    const img = wrapper.querySelector('img');
-                    const card = wrapper.closest('.gallery-card');
-                    const title = card ? card.querySelector('.gallery-title').innerText : '';
-                    const desc = card ? card.querySelector('.gallery-desc').innerText : '';
-
-                    modalImg.src = img.src;
-                    modalImg.alt = img.alt;
-                    if (modalTitle) modalTitle.innerText = title;
-                    if (modalDesc) modalDesc.innerText = desc;
-                    modal.classList.add('active');
-                    document.body.style.overflow = 'hidden';
-                };
-
-                wrapper.addEventListener('click', openModal);
-                wrapper.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        openModal();
-                    }
-                });
-            });
-
-            const closeModal = () => {
-                modal.classList.remove('active');
-                document.body.style.overflow = '';
-            };
-
-            if (closeBtn) closeBtn.addEventListener('click', closeModal);
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal || e.target.classList.contains('lightbox-content-box')) {
-                    closeModal();
-                }
-            });
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && modal.classList.contains('active')) {
-                    closeModal();
-                }
-            });
-        }
-    });
-    </script>
 </body>
 </html>

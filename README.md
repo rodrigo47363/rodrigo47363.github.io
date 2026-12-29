@@ -69,6 +69,11 @@ rodrigo47363.github.io/
 │   ├── blog.html
 │   ├── contacto.html
 │   └── repositorios.html
+├── horariostec/
+│   ├── app/                      # Fuente React + TypeScript + Vite
+│   ├── assets/                   # Salida compilada para GitHub Pages
+│   ├── data/                     # Snapshot público de reseñas
+│   └── reviews.html              # Archivo estático de reseñas y comentarios
 ├── posts/                        # Artículos y writeups técnicos generados
 │   └── acersense-linux-rust.html
 ├── templates/                    # Plantillas modulares de HTML para build.py
@@ -81,6 +86,12 @@ rodrigo47363.github.io/
 ├── sitemap.xml                   # Mapa del sitio estructurado
 └── robots.txt                    # Directivas de rastreo para motores de búsqueda
 ```
+
+HorariosTec tiene un flujo separado en [`horariostec/README.md`](horariostec/README.md).
+Su fuente está en `horariostec/app/`; los archivos servidos en `/horariostec/`
+se generan con `pnpm run publish:site` desde esa carpeta. El planificador y las
+asignaciones actuales dependen de la API; el archivo público de reseñas funciona
+como contenido estático y no se trata como catálogo académico.
 
 ---
 

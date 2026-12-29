@@ -1,6 +1,8 @@
 import json
+from pathlib import Path
 
-file_path = '/home/rodrigo47363/.gemini/antigravity/scratch/portfolio/content/htb-paths.json'
+ROOT = Path(__file__).resolve().parents[2]
+file_path = ROOT / 'content' / 'htb-paths.json'
 with open(file_path, 'r', encoding='utf-8') as f:
     data = json.load(f)
 

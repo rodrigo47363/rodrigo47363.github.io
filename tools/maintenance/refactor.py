@@ -1,7 +1,8 @@
 import os
 import re
+from pathlib import Path
 
-DIR = '/home/rodrigo47363/Workspace/Desarrollo/Proyectos_github/portafolio_final'
+DIR = str(Path(__file__).resolve().parents[2])
 
 # 1. HTML and JS: replace class=".*glass.*" with ".*surface.*"
 def replace_glass_with_surface(filepath):
